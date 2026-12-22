@@ -35,7 +35,7 @@ button { margin-top: 10px; border: 0; background: var(--encre); color: var(--fon
 <script>
 {
   // La clé arrive dans la partie du lien située après « # ». Le navigateur ne l'envoie jamais au serveur.
-  const FICHIER = "fresque-06752a7aff0f.bin", TAILLE = +"3197660", MEMOIRE = "fresque-cle";
+  const FICHIER = "fresque-66c80a6fbae8.bin", TAILLE = +"3201154", MEMOIRE = "fresque-cle";
   const $ = id => document.getElementById(id);
   const trouver = texte => texte.match(/(?:^|cle=)([0-9a-f]{32})(?![0-9a-f])/i)?.[1].toLowerCase();
   const garder = cle => { try { cle ? localStorage.setItem(MEMOIRE, cle) : localStorage.removeItem(MEMOIRE); } catch { /* stockage indisponible */ } };
