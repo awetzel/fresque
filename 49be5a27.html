@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <title>Fresque familiale</title>
@@ -35,7 +35,7 @@ button { margin-top: 10px; border: 0; background: var(--encre); color: var(--fon
 <script>
 {
   // La clé arrive dans la partie du lien située après « # ». Le navigateur ne l'envoie jamais au serveur.
-  const FICHIER = "fresque-3d4fbde4a7db.bin", TAILLE = +"366949", MEMOIRE = "fresque-cle-49be5a27";
+  const FICHIER = "fresque-4390e995757a.bin", TAILLE = +"371025", MEMOIRE = "fresque-cle-49be5a27";
   const $ = id => document.getElementById(id);
   const trouver = texte => texte.match(/(?:^|cle=)([0-9a-f]{32})(?![0-9a-f])/i)?.[1].toLowerCase();
   const garder = cle => { try { cle ? localStorage.setItem(MEMOIRE, cle) : localStorage.removeItem(MEMOIRE); } catch { /* stockage indisponible */ } };
