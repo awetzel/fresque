@@ -35,7 +35,7 @@ button { margin-top: 10px; border: 0; background: var(--encre); color: var(--fon
 <script>
 {
   // La clé arrive dans la partie du lien située après « # ». Le navigateur ne l'envoie jamais au serveur.
-  const FICHIER = "fresque-4055e5d201f0.bin", TAILLE = +"733558", MEMOIRE = "fresque-cle-b524e6e7";
+  const FICHIERS = "fresque-c2eb92549b4f.bin".split(" "), TAILLE = +"1909493", MEMOIRE = "fresque-cle-b524e6e7";
   const $ = id => document.getElementById(id);
   const trouver = texte => texte.match(/(?:^|cle=)([0-9a-f]{32})(?![0-9a-f])/i)?.[1].toLowerCase();
   const garder = cle => { try { cle ? localStorage.setItem(MEMOIRE, cle) : localStorage.removeItem(MEMOIRE); } catch { /* stockage indisponible */ } };
@@ -46,15 +46,18 @@ button { margin-top: 10px; border: 0; background: var(--encre); color: var(--fon
   }
 
   async function telecharger() {
-    const reponse = await fetch(FICHIER);
-    if (!reponse.ok) throw new Error("réseau");
-    const lecteur = reponse.body.getReader(), morceaux = [];
+    const morceaux = [];
     let recu = 0;
     $("avance").max = TAILLE;
-    for (;;) {
-      const { done, value } = await lecteur.read();
-      if (done) break;
-      morceaux.push(value); recu += value.length; $("avance").value = recu;
+    for (const fichier of FICHIERS) {                      // un gros fichier est publié en plusieurs morceaux, dans l'ordre
+      const reponse = await fetch(fichier);
+      if (!reponse.ok) throw new Error("réseau");
+      const lecteur = reponse.body.getReader();
+      for (;;) {
+        const { done, value } = await lecteur.read();
+        if (done) break;
+        morceaux.push(value); recu += value.length; $("avance").value = recu;
+      }
     }
     return new Blob(morceaux).arrayBuffer();
   }
